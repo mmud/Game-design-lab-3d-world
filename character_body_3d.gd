@@ -1,5 +1,22 @@
 extends CharacterBody3D
 
+@export var mouse_sensitivity: float = 0.002
+
+@onready var camera: Camera3D = $Camera3D
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		camera.rotate_x(-event.relative.y * mouse_sensitivity)
+		camera.rotation.x = clamp(camera.rotation.x,deg_to_rad(-85.0),deg_to_rad(85.0))
+	
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode== Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
