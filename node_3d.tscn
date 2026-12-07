@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://31cnupwuyn83"]
 
+[ext_resource type="Script" uid="uid://c4kn4xjevmoiy" path="res://character_body_3d.gd" id="1_a202f"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -12,6 +14,10 @@ background_mode = 2
 sky = SubResource("Sky_a202f")
 glow_enabled = true
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a202f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yuhkk"]
+
 [node name="Node3D" type="Node3D" unique_id=1493548916]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=706199728]
@@ -22,15 +28,29 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=59432920]
-transform = Transform3D(4.381681, 0, 0, 0, 0.1184333, 0, 0, 0, 5.1215253, -1.0814104, -1.1920929e-07, 0.022519588)
+transform = Transform3D(4.381681, 0, 0, 0, 0.1184333, 0, 0, 0, 5.1215253, -2.7801676, -1.1920929e-07, 1.4638865)
+use_collision = true
+size = Vector3(1.7753906, 1, 2.2904053)
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D" unique_id=663133251]
 transform = Transform3D(0.22822292, 0, 0, 0, 8.443572, 0, 0, 0, 0.19525436, 0.24680264, 1.0065522e-06, -0.0043970477)
 operation = 2
+use_collision = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1562201801]
 transform = Transform3D(0.5243965, 0, 0, 0, 1, 0, 0, 0, 0.46706486, -2.1353211, 1.0268056, -1.5798688)
+use_collision = true
 sides = 20
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1519395127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1850271, 0.5405034, 0)
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1231612277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8837452, 1.0721169, 0)
+script = ExtResource("1_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1209841009]
+shape = SubResource("CapsuleShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=800729430]
+mesh = SubResource("CapsuleMesh_yuhkk")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=608387399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46928024, 0)
