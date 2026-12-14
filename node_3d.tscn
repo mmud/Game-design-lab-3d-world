@@ -51,10 +51,12 @@ shape = SubResource("CapsuleShape3D_a202f")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=800729430]
 mesh = SubResource("CapsuleMesh_yuhkk")
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=608387399]
+[node name="head" type="Node3D" parent="CharacterBody3D" unique_id=1916326076]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head" unique_id=608387399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46928024, 0)
 
-[node name="head" type="Node3D" parent="CharacterBody3D" unique_id=1916326076]
+[node name="Marker3D" type="Marker3D" parent="CharacterBody3D/head/Camera3D" unique_id=481855812]
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1913102442]
 transform = Transform3D(0.5243965, 0, 0, 0, 1, 0, 0, 0, 0.46706486, -2.7016242, 0.41001105, -3.729175)
