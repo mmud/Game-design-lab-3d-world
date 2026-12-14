@@ -26,6 +26,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Capture mouse on click
 	elif event is InputEventMouseButton and event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	if event.is_action_pressed("throw") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		spawn_and_throw()
 
 func _physics_process(delta: float) -> void:
 	# Add gravity
@@ -50,3 +53,22 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+@export var ball_scence: PackedScene
+@export var throw_force: float = 15.0
+
+@onready var throw_point: Marker3D = $head/Camera3D/Marker3D
+
+func spawn_and_throw() -> void:
+	if not ball_scence:
+		return
+	
+	var ball = ball_scence.instantiate()
+	get_tree().current_scene.add_child(ball)
+	
+	# Set position & rotation
+	ball.global_position = throw_point.global_position
+	
+	# Forward direction in Godot is -Z
+	var forward_dir: Vector3 = -camera.global_transform.basis.z.normalized()
+	ball.apply_central_impulse((forward_dir * throw_force) + (velocity * 0.5))
